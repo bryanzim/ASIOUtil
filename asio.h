@@ -2,33 +2,39 @@
 
 #ifdef DECHAMPS_ASIOUTIL_BUILD
 #include <common/asiosys.h>
+
 #include <common/asio.h>
 #else
 #include <dechamps_ASIOUtil/asiosdk/asiosys.h>
+
 #include <dechamps_ASIOUtil/asiosdk/asio.h>
 #endif
 
+#include <cstddef>
 #include <cstdint>
-#include <string>
 #include <optional>
+#include <string>
 
-namespace dechamps_ASIOUtil {
-	template <typename ASIOInt64> int64_t ASIOToInt64(ASIOInt64);
-	template <typename ASIOInt64> ASIOInt64 Int64ToASIO(int64_t);
+namespace dechamps_ASIOUtil
+{
+    template <typename ASIOInt64>
+    [[nodiscard]] std::int64_t ASIOToInt64(ASIOInt64) noexcept;
+    template <typename ASIOInt64>
+    [[nodiscard]] ASIOInt64 Int64ToASIO(std::int64_t) noexcept;
 
-	std::string GetASIOErrorString(ASIOError error);
+    [[nodiscard]] std::string GetASIOErrorString(ASIOError error);
 
-	std::string GetASIOSampleTypeString(ASIOSampleType sampleType);
-	std::optional<size_t> GetASIOSampleSize(ASIOSampleType sampleType);
+    [[nodiscard]] std::string GetASIOSampleTypeString(ASIOSampleType sampleType);
+    [[nodiscard]] std::optional<std::size_t> GetASIOSampleSize(ASIOSampleType sampleType);
 
-	std::string GetASIOFutureSelectorString(long selector);
-	std::string GetASIOMessageSelectorString(long selector);
+    [[nodiscard]] std::string GetASIOFutureSelectorString(long selector);
+    [[nodiscard]] std::string GetASIOMessageSelectorString(long selector);
 
-	std::string GetAsioTimeInfoFlagsString(unsigned long timeInfoFlags);
-	std::string GetASIOTimeCodeFlagsString(unsigned long timeCodeFlags);
+    [[nodiscard]] std::string GetAsioTimeInfoFlagsString(unsigned long timeInfoFlags);
+    [[nodiscard]] std::string GetASIOTimeCodeFlagsString(unsigned long timeCodeFlags);
 
-	std::string DescribeASIOTimeInfo(const AsioTimeInfo& asioTimeInfo);
-	std::string DescribeASIOTimeCode(const ASIOTimeCode& asioTimeCode);
-	std::string DescribeASIOTime(const ASIOTime& asioTime);
+    [[nodiscard]] std::string DescribeASIOTimeInfo(const AsioTimeInfo& asioTimeInfo);
+    [[nodiscard]] std::string DescribeASIOTimeCode(const ASIOTimeCode& asioTimeCode);
+    [[nodiscard]] std::string DescribeASIOTime(const ASIOTime& asioTime);
 
 }
