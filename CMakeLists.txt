@@ -6,8 +6,8 @@ find_package(dechamps_cpputil CONFIG REQUIRED)
 include(FetchContent)
 set(FETCHCONTENT_QUIET FALSE)
 FetchContent_Declare(asiosdk
-	URL "https://download.steinberg.net/sdk_downloads/ASIO-SDK_2.3.4_2025-10-15.zip"
-	URL_HASH SHA1=11d5082e8d3732cadae0184c6a4dad0cbf2e455d
+	URL "https://download.steinberg.net/sdk_downloads/ASIO-SDK_2.3.5_2026-12-10.zip"
+	URL_HASH SHA1=9f20df02a08ead3eb65dafc8473aefddc8780956
 	USES_TERMINAL_DOWNLOAD TRUE  # https://gitlab.kitware.com/cmake/cmake/issues/18238#note_440475
 )
 FetchContent_GetProperties(asiosdk)
@@ -33,6 +33,7 @@ target_include_directories(asiosdk_iasiodrv INTERFACE "$<INSTALL_INTERFACE:inclu
 add_library(asiosdk_asiolist STATIC "${asiosdk_SOURCE_DIR}/host/pc/asiolist.cpp")
 target_include_directories(asiosdk_asiolist
 	PUBLIC "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}/host/pc>"
+	PRIVATE "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}>"
 	PRIVATE "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}/common>"
 	INTERFACE "$<INSTALL_INTERFACE:include>"
 )
@@ -40,6 +41,8 @@ target_include_directories(asiosdk_asiolist
 add_library(asiosdk_asiodrivers STATIC "${asiosdk_SOURCE_DIR}/host/asiodrivers.cpp")
 target_link_libraries(asiosdk_asiodrivers PRIVATE asiosdk_asiolist)
 target_include_directories(asiosdk_asiodrivers
+	PRIVATE "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}>"
+	PRIVATE "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}/host>"
 	PRIVATE "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}/common>"
 	INTERFACE "$<INSTALL_INTERFACE:include>"
 )
@@ -47,6 +50,8 @@ target_include_directories(asiosdk_asiodrivers
 add_library(asiosdk_asio STATIC "${asiosdk_SOURCE_DIR}/common/asio.cpp")
 target_link_libraries(asiosdk_asio PRIVATE asiosdk_asiodrivers)
 target_include_directories(asiosdk_asio
+	PRIVATE "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}>"
+	PRIVATE "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}/common>"
 	PRIVATE "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}/host>"
 	PRIVATE "$<BUILD_INTERFACE:${asiosdk_SOURCE_DIR}/host/pc>"
 	INTERFACE "$<INSTALL_INTERFACE:include>"
