@@ -53,8 +53,8 @@ if(POLICY CMP0169)
 endif()
 
 FetchContent_Declare(asiosdk
-    URL "https://download.steinberg.net/sdk_downloads/ASIO-SDK_2.3.4_2025-10-15.zip"
-    URL_HASH SHA1=11d5082e8d3732cadae0184c6a4dad0cbf2e455d
+    URL "https://download.steinberg.net/sdk_downloads/ASIO-SDK_2.3.5_2026-12-10.zip"
+    URL_HASH SHA1=9f20df02a08ead3eb65dafc8473aefddc8780956
     USES_TERMINAL_DOWNLOAD TRUE)
 FetchContent_GetProperties(asiosdk)
 if(NOT asiosdk_POPULATED)
