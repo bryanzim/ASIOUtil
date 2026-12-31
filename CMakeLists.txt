@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.24)
 option(ASIOUTIL_BUILD_ALL "Build x86 and x64 ASIOUtil with both MSVC and Clang" OFF)
 set(ASIOUTIL_CPPUTIL_GIT_REPOSITORY "https://github.com/bryanzim/cpputil.git" CACHE STRING
 	"Git repository used when dechamps_cpputil is not already installed")
-set(ASIOUTIL_CPPUTIL_GIT_TAG "f953ba815657b0304601aaa18397b62eb9afcfa8" CACHE STRING
+set(ASIOUTIL_CPPUTIL_GIT_TAG "a9f4e894bbb2eb5a7236cf193c1cbdd1d95b103a" CACHE STRING
 	"Git tag or commit used when fetching dechamps_cpputil")
 
 if(ASIOUTIL_BUILD_ALL)
